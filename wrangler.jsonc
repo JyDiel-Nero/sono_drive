@@ -1,6 +1,0 @@
-{
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "arbre-sonorisation-salle-de-culte",
-  "compatibility_date": "2026-11-26",
-  "assets": { "directory": "./public" }
-}
