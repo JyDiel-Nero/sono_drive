@@ -1,0 +1,33 @@
+name: Valider et déployer
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"   # contrôle hebdomadaire des liens (lundi, 05:17 UTC)
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run lint
+      - run: npm test
+  links:
+    # Rapport des liens sources : n'échoue jamais et ne bloque pas le déploiement (un site tiers peut être indisponible).
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/check-links.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: rapport-liens, path: link-report.md }
