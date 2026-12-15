@@ -1,0 +1,12 @@
+{
+  "name": "Sonorisation de la salle de culte",
+  "short_name": "Sonorisation",
+  "description": "Arbre de décision, cours et outils de calcul pour la sonorisation d’une salle de culte.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#b45309",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
