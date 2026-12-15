@@ -20,7 +20,7 @@ Raccourcis : `/` recherche, `n` / `p` leçon suivante / précédente. Chaque le�
 Convertisseur dB et niveaux, SPL à distance et addition de sources, retard et température, T60 par bandes (Sabine et Eyring,
 table de matériaux sourcée et modifiable), bruit rose / blanc et balayage exponentiel (lecture ou WAV), ligne 100 V.
 Chaque outil affiche sa formule, ses hypothèses et ses sources ; les formules sont dans `public/calc.js` et testées.
-La progression (leçons, exercices, quiz) est mémorisée dans le navigateur (`localStorage`, aucune donnée personnelle).
+La progression (leçons, exercices, quiz) est mémorisée dans le navigateur (`localStorage`, aucune donnée personnelle).ok
 
 ## Structure
 - `public/data.js` : **tout le contenu de l'arbre** ; `public/cours-data.js` : **tout le contenu du cours**
