@@ -10,6 +10,9 @@ Site statique interactif : installation, maintenance et conformité de la sonori
 | ESTIMATION | résultat de la simulation acoustique du projet, à confirmer par mesure |
 | PRATIQUE | usage de métier, non normatif |
 
+## Cours sono (`/cahier.html`)
+Transcription ordonnée du cahier de formation « Cahier de SONO » : contenu dans `public/cahier-data.js` (généré), illustrations dans `public/cahier/`. Contenu PRATIQUE, points de vigilance sourcés par chapitre.
+
 ## Cours (`/cours.html`)
 31 leçons en 7 modules (fondamentaux du son, phase, acoustique, édition audio, niveaux, signal flow, psycho-acoustique),
 7 outils intégrés, **58 exercices** (calcul vérifiable ou terrain, avec indice, solution dépliable et justification),
@@ -20,7 +23,7 @@ Raccourcis : `/` recherche, `n` / `p` leçon suivante / précédente. Chaque le�
 Convertisseur dB et niveaux, SPL à distance et addition de sources, retard et température, T60 par bandes (Sabine et Eyring,
 table de matériaux sourcée et modifiable), bruit rose / blanc et balayage exponentiel (lecture ou WAV), ligne 100 V.
 Chaque outil affiche sa formule, ses hypothèses et ses sources ; les formules sont dans `public/calc.js` et testées.
-La progression (leçons, exercices, quiz) est mémorisée dans le navigateur (`localStorage`, aucune donnée personnelle).ok
+La progression (leçons, exercices, quiz) est mémorisée dans le navigateur (`localStorage`, aucune donnée personnelle).
 
 ## Structure
 - `public/data.js` : **tout le contenu de l'arbre** ; `public/cours-data.js` : **tout le contenu du cours**
@@ -53,12 +56,12 @@ Renseignez `"config": { "siteUrl": "https://votre-domaine" }` dans `package.json
 Le site est un dossier statique (`public/`) sans étape de build. Nom du projet Pages supposé : `sono-drive`
 (sous-domaine de l'adresse) ; s'il diffère, remplacez-le dans `.github/workflows/deploy.yml` et `package.json`.
 
-**Option A, intégration Git de Pages**
+**Option A, intégration Git de Pages (configuration en place)**
 1. Tableau de bord Cloudflare : *Workers & Pages* → projet `sono-drive` → *Settings* → *Builds* : reliez le dépôt GitHub.
 2. Commande de build : aucune (laisser vide) ; répertoire de sortie : `public`.
-3. Chaque push sur `main` redéploie. Supprimez alors le job `deploy` de `.github/workflows/deploy.yml` (la validation reste).
+3. Chaque push sur `main` redéploie. Le workflow GitHub `.github/workflows/deploy.yml` ne déploie pas : il valide et teste seulement.
 
-**Option B, GitHub Actions (envoi direct)**
+**Option B, GitHub Actions (envoi direct, non utilisée)** : ajouter au workflow un job utilisant `cloudflare/wrangler-action@v4` avec la commande ci-dessous.
 1. Créez un jeton d'API de compte : *Account API tokens* → *Custom token* → permission *Account* / *Cloudflare Pages* / *Edit*.
 2. Dans GitHub : *Settings* → *Secrets and variables* → *Actions* : `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`.
 3. Une PR lance validation, lint et tests ; un push sur `main` les relance puis exécute

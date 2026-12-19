@@ -1,7 +1,7 @@
 {
   "name": "arbre-sonorisation-salle-de-culte",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Arbre de décision interactif : installation et maintenance de la sonorisation d'une salle de culte",
   "scripts": {
     "validate": "node scripts/validate.mjs",

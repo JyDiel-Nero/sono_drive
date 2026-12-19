@@ -112,13 +112,34 @@ for (const m of MATERIAUX) {
   if (m.k !== "ouverture" && !SRC[m.s]) E(`matériau ${m.k} : source manquante`);
 }
 for (const k of ["sol1", "plafond1", "sol2", "plafond2", "murs"]) if (!mk.has(SALLE[k])) E(`SALLE.${k} : matériau inconnu ${SALLE[k]}`);
+// --- cours sono (cahier) : chaque photo du cahier est soit une page du cours, soit écartée avec une raison
+vm.runInContext(read("cahier-data.js"), ctx, { filename: "cahier-data.js" });
+const CAHIER = vm.runInContext("CAHIER", ctx), cpages = CAHIER.ch.flatMap(c => c.p), seenP = new Set();
+for (const c of CAHIER.ch) {
+  if (!c.id || !c.t || !c.p.length) E(`cahier ${c.id} : chapitre incomplet`);
+  for (const v of c.v) {
+    if (!"VCM".includes(v.k) || v.k.length !== 1) E(`cahier ${c.id} : étiquette de vigilance invalide`);
+    if (v.k === "V" && !v.s.length) E(`cahier ${c.id} : vigilance « vérifiée » sans source`);
+    for (const s of v.s) if (!https(s[1])) E(`cahier ${c.id} : source non https`);
+    if (!cpages.some(p => p.n === v.p)) E(`cahier ${c.id} : vigilance liée à une photo inconnue ${v.p}`);
+  }
+}
+for (const p of cpages) {
+  if (seenP.has(p.n)) E(`cahier : photo ${p.n} en double`); seenP.add(p.n);
+  if (!p.t || !p.b.length) E(`cahier : photo ${p.n} sans titre ou sans texte`);
+  if (p.img && !existsSync(pub(p.img.slice(1)))) E(`cahier : image introuvable ${p.img}`);
+  if (p.img && !p.il) E(`cahier : image ${p.n} sans description (alt)`);
+}
+for (const n of Object.keys(CAHIER.skip)) if (seenP.has(n)) E(`cahier : photo ${n} à la fois retenue et écartée`);
+if (seenP.size + Object.keys(CAHIER.skip).length !== CAHIER.photos) E(`cahier : ${seenP.size} pages + ${Object.keys(CAHIER.skip).length} écartées ≠ ${CAHIER.photos} photos`);
+
 // --- cohérence du site : versions, scripts, service worker, sitemap
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const sw = read("sw.js"), swv = /const VERSION = "([^"]+)"/.exec(sw)?.[1];
 if (swv !== pkg.version) E(`sw.js : VERSION ${swv} ≠ package.json ${pkg.version}`);
 const swList = /const FILES = \[([^\]]+)\]/.exec(sw)?.[1] || "", swFiles = [...swList.matchAll(/"(\/[^"]*)"/g)].map(m => m[1]);
 for (const f of swFiles) if (f !== "/" && !existsSync(pub(f.slice(1)))) E(`sw.js : fichier en cache introuvable ${f}`);
-const pages = ["index.html", "cours.html", "outils.html", "bilan.html"];
+const pages = ["index.html", "cours.html", "cahier.html", "outils.html", "bilan.html"];
 for (const p of pages) {
   const h = read(p);
   for (const m of h.matchAll(/<script src="\/([^"]+)"/g)) { if (!existsSync(pub(m[1]))) E(`${p} : script introuvable ${m[1]}`); if (!swFiles.includes("/" + m[1])) E(`${p} : ${m[1]} absent du cache hors ligne (sw.js)`); }
@@ -130,4 +151,4 @@ else W("sitemap.xml absent : renseignez config.siteUrl dans package.json puis la
 
 if (warns.length) console.warn("Avertissements :\n- " + warns.join("\n- "));
 if (errors.length) { console.error("ERREURS :\n- " + errors.join("\n- ")); process.exit(1); }
-console.log(`OK : ${Object.keys(T).length} nœuds, ${n} leçons, ${nex} exercices (${nchk} contrôles de calcul), ${Object.values(QUIZ).flat().length} questions de quiz, ${GLOSS.length} termes, ${Object.keys(SRC).length} sources.`);
+console.log(`OK : ${Object.keys(T).length} nœuds, ${n} leçons, ${nex} exercices (${nchk} contrôles de calcul), ${Object.values(QUIZ).flat().length} questions de quiz, ${GLOSS.length} termes, ${Object.keys(SRC).length} sources ; cahier : ${CAHIER.ch.length} chapitres, ${seenP.size} pages.`);

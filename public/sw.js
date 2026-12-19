@@ -1,8 +1,8 @@
 // Service worker : mise en cache des fichiers du site pour la consultation hors ligne.
 // VERSION doit suivre package.json (contrôlé par scripts/validate.mjs) : changer de version purge l'ancien cache.
-const VERSION = "2.0.0";
+const VERSION = "2.1.0";
 const CACHE = "sono-" + VERSION;
-const FILES = ["/", "/index.html", "/cours.html", "/outils.html", "/bilan.html", "/style.css", "/common.js", "/calc.js", "/data.js", "/cours-data.js",
+const FILES = ["/", "/index.html", "/cours.html", "/outils.html", "/bilan.html", "/cahier.html", "/style.css", "/common.js", "/calc.js", "/data.js", "/cours-data.js", "/cahier-data.js", "/cahier.js",
   "/app.js", "/cours.js", "/outils.js", "/bilan.js", "/favicon.svg", "/manifest.webmanifest"];
 // Copie « propre » d'une réponse redirigée (Cloudflare peut rediriger /cours.html vers /cours) : une réponse marquée
 // « redirected » ne peut pas servir une navigation depuis le cache.

@@ -16,7 +16,7 @@ export function loadPage(file, { hash = "", storage } = {}) {
   const scripts = [...readFileSync(pub(file), "utf8").matchAll(/<script src="\/([^"]+)"><\/script>/g)].map(m => m[1]);
   // Les scripts du site partagent la portée globale : on les exécute comme un seul programme, dans l'ordre.
   const code = scripts.map(s => readFileSync(pub(s), "utf8")).join("\n;\n");
-  try { w.eval(code + "\n;window.__G={CALC,PROG,...(typeof MODULES!=='undefined'?{MODULES,EXOS,QUIZ,GLOSS,SRC}:{}),...(typeof T!=='undefined'?{T}:{})};"); }
+  try { w.eval(code + "\n;window.__G={CALC,PROG,...(typeof MODULES!=='undefined'?{MODULES,EXOS,QUIZ,GLOSS,SRC}:{}),...(typeof T!=='undefined'?{T}:{}),...(typeof CAHIER!=='undefined'?{CAHIER}:{})};"); }
   catch (e) { errors.push("exécution : " + e.message); }
   return { dom, w, d: w.document, errors, G: w.__G };
 }

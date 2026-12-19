@@ -105,3 +105,29 @@ test("bilan : agrégation de la progression", () => {
   const rz = p.d.getElementById("rz"); rz.click(); rz.click();
   assert.equal(p.w.localStorage.getItem("sono-progression-v1"), null);
 });
+
+test("cours sono (cahier) : chaque chapitre s’affiche, toutes les pages présentes, recherche et clavier", async () => {
+  const p = loadPage("cahier.html");
+  assert.deepEqual(p.errors, []);
+  const { CAHIER } = p.G; let total = 0;
+  for (const c of CAHIER.ch) {
+    p.w.location.hash = c.id; p.w.dispatchEvent(new p.w.HashChangeEvent("hashchange"));
+    assert.equal(p.d.getElementById("titre").textContent, c.t, c.id);
+    assert.equal(p.d.querySelectorAll(".cp").length, c.p.length, `${c.id} : pages`);
+    for (const x of c.p) assert.ok(p.d.getElementById("p" + x.n), `${c.id} : photo ${x.n}`);
+    assert.equal(p.d.querySelectorAll(".vig li").length, c.v.length, `${c.id} : vigilance`);
+    p.d.querySelectorAll(".cp img").forEach(i => assert.ok(i.getAttribute("alt").length > 10, "alt"));
+    assert.equal(p.d.querySelectorAll("a[target=_blank]:not([rel~=noopener])").length, 0);
+    assert.deepEqual(dupIds(p.d), [], `${c.id} : identifiants en double`);
+    assert.equal(p.d.querySelector('.side a[aria-current="page"]').getAttribute("href"), "#" + c.id);
+    total += c.p.length;
+  }
+  assert.equal(total + Object.keys(CAHIER.skip).length, CAHIER.photos, "chaque photo du cahier est traitée");
+  const q = p.d.getElementById("q"); q.value = "larsen"; q.dispatchEvent(new p.w.Event("input"));
+  await new Promise(r => setTimeout(r, 200));
+  assert.match(p.d.getElementById("titre").textContent, /« larsen » : [1-9]\d* résultat/);
+  p.w.location.hash = CAHIER.ch[0].id; p.w.dispatchEvent(new p.w.HashChangeEvent("hashchange"));
+  p.d.dispatchEvent(new p.w.KeyboardEvent("keydown", { key: "n" }));
+  assert.equal(p.w.location.hash, "#" + CAHIER.ch[1].id);
+  assert.deepEqual(p.errors, []);
+});

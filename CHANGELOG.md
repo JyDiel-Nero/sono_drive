@@ -3,6 +3,25 @@
 Format : une entrée par version. Toute valeur modifiée est citée avec l'ancienne valeur, la nouvelle et la source.
 Sources ajoutées consultées le 14 décembre 2026.
 
+## 2.1.0 — 19 décembre 2026
+
+### Ajouts
+- Nouvelle page **Cours sono** (`/cahier.html`, `cahier.js`, `cahier-data.js`, `public/cahier/`) : transcription triée et ordonnée du « Cahier de SONO » (121 photos → 110 pages retenues en 10 chapitres ; 11 photos écartées : 8 doublons, 1 page blanche, 2 couvertures, chacune listée dans `CAHIER.skip`). Recherche locale, navigation clavier (« / », « n », « p »), sommaire par chapitre, impression.
+- Tout le contenu du cahier est étiqueté PRATIQUE. Les pages imprimées collées dans le cahier (documents tiers) sont résumées, pas recopiées ; seules 8 illustrations (dessins manuscrits, photo de la console) sont publiées sur le site, les autres restent dans le PDF.
+- Points de vigilance par chapitre, comparant le cahier à des sources ou à un calcul (consultées le 19 décembre 2026) :
+  - Série « dents de scie » du cahier (½, ¼, ⅛…) incorrecte : harmoniques en 1/n. https://mathworld.wolfram.com/FourierSeriesSawtoothWave.html
+  - Exposition au travail : « 8 h à 85 dB » = valeur d’action supérieure ; valeurs 80 / 85 / 87 dB(A) et 135 / 137 / 140 dB(C). https://code.travail.gouv.fr/code-du-travail/r4431-2
+  - Seuil camerounais 105 / 120 dB : non vérifié ; renvoi aux limites françaises déjà sourcées dans l’arbre (102 dB(A) / 118 dB(C)).
+  - « Doubler les baffles = +3 dB » : vrai pour des sources incohérentes seulement (+6 dB en cohérent) ; line array ≈ −3 dB par doublement de distance. https://sengpielaudio.com/calculator-leveladding.htm ; https://usa.yamaha.com/business/audio/resources/self-training/micro-tutorial/20180215/index.html
+  - Retours d’un micro supercardioïde à 120° / 240° : cohérent avec Shure (125°). https://www.shure.com/en-US/insights/microphone-directionality-polar-pattern-basics
+  - Calculs vérifiés : peigne 5 cm → 3430 / 6860 Hz ; table « 3 dB = double watt » (24 dB ≈ 251 W, 27 dB ≈ 501 W).
+  - Conflit interne signalé : place de la régie à 2/3, « moitié des 2/3 » ou 3/4 de la salle selon les pages.
+- `validate.mjs` : chaque photo du cahier est soit une page, soit écartée avec une raison ; images présentes ; vigilance « vérifiée » avec source https. Test jsdom de la page (20 tests).
+- Navigation « Cours sono » ajoutée sur toutes les pages ; sitemap, service worker (VERSION 2.1.0).
+
+### Valeurs existantes modifiées
+Aucune : `data.js`, `cours-data.js`, `calc.js` et les scripts des autres pages sont identiques octet pour octet à la 2.0.0 (contrôle de non-régression).
+
 ## 2.0.0 — 14 décembre 2026
 
 ### Valeurs et affirmations modifiées (arbre, `public/data.js`)
@@ -52,7 +71,7 @@ Sources ajoutées consultées le 14 décembre 2026.
 - `validate.mjs` étendu (exercices, quiz, glossaire, matériaux, renvois, dates réglementaires, versions, cache hors ligne).
 - `lint.mjs` (nouveau), `tests/` (19 tests Node + jsdom), `check-links.mjs` (rapport, non bloquant), `sitemap.mjs`.
 - Workflow : validation + lint + tests sur PR et `main`, contrôle des liens hebdomadaire non bloquant, déploiement sur `main`.
-- Déploiement adapté à **Cloudflare Pages** (https://sono-drive.pages.dev) : job `wrangler pages deploy public --project-name=sono-drive` (wrangler-action v4, permission `deployments: write`), scripts `dev` et `deploy`, README. `wrangler.jsonc` inchangé.
+- Déploiement adapté à **Cloudflare Pages** (https://sono-drive.pages.dev) : intégration Git de Pages (dossier de sortie `public`, sans build) ; le workflow GitHub ne fait plus que valider et tester ; scripts `dev` et `deploy`, README. `wrangler.jsonc` inchangé.
 - `sitemap.xml` et `robots.txt` générés pour https://sono-drive.pages.dev.
 - `package.json` : version 2.0.0, devDependency `jsdom` (tests seulement), scripts `check`, `lint`, `test`, `links`, `sitemap`.
 

@@ -64,3 +64,10 @@ Aucune décision de fond n'a demandé votre arbitrage : j'ai enchaîné sur le p
 4. Confirmer le nom du projet Pages et choisir entre intégration Git et envoi direct.
 5. Plugin : passer pluginval avec interface et un essai dans un hôte, puis mesurer la charge processeur ; si besoin, convolution non uniforme.
 6. Ajouter des exercices sourcés pour l'arbre (boucle, HF) quand les normes auront été consultées.
+
+## 6. Version 2.1.0 : intégration du « Cahier de SONO » (19 décembre 2026)
+- 121 photos transcrites à la main (lecture visuelle, pas d'OCR) ; 110 pages retenues, 11 écartées (doublons, page blanche, couvertures). Mots illisibles signalés entre crochets.
+- Ordre : thématique en 10 chapitres (le cahier n'a pas de numérotation continue ; dates relevées : 31.10.17 à 07.12.17).
+- Non-régression : les compteurs du site sont inchangés (23 nœuds, 31 leçons, 58 exercices, 66 contrôles, 26 questions, 24 termes, 41 sources) ; contenus et scripts existants identiques ; mêmes 110 photos dans le PDF et sur le site (contrôle automatique).
+- Non vérifié : le contenu du cahier lui-même (PRATIQUE) ; références de matériel (modèles, puissances) ; seuil camerounais ; rendements des classes d'amplis. Les illustrations de documents tiers ne sont pas publiées sur le site (droits).
+- À tester : rendu sur un vrai téléphone et lecteur d'écran ; poids des images en 4G (≈ 1,1 Mo au total, chargement différé).

@@ -81,3 +81,9 @@ progress{width:100%;height:14px;accent-color:var(--acc)}
  a{color:#000}.art a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;word-break:break-all}
  .ex,.qz,.fm,.ret{break-inside:avoid}h2,h3{break-after:avoid}
 }
+/* Cours sono (cahier) */
+.cp{border-top:1px solid var(--line);padding-top:6px;margin-top:14px}.cp h3{margin:6px 0 2px}.cp .meta{font-size:12px;color:var(--mut);margin:2px 0 6px}
+.cp figure{margin:10px 0}.cp img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}.cp figcaption{font-size:12px;color:var(--mut)}
+.cp .note{font-size:13px;color:var(--mut);font-style:italic}.tw{overflow-x:auto}.tbl{border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border:1px solid var(--line);padding:4px 10px;text-align:left}
+.vig{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-top:18px}.vig li{margin:8px 0}
+@media print{.cp{break-inside:avoid-page}.cp img{max-height:12cm}}
